@@ -32,3 +32,29 @@
 
 ![image](https://user-images.githubusercontent.com/23000498/181749423-8a5925c6-d433-40d9-9443-0008d40b1f23.png)  
 우측 상단, 위 사진으로는 `게임판 상세정보 얻기`을 클릭하면 다른 예시도 볼 수 있다.  
+
+# Common Error Response
+개발의 편의성을 높이기 위해 공통적으로 사용되는 에러타입을 정의한다.
+
+## Scheme
+**Response Body**
+``` json
+{
+  "code": "String",
+  "message": "String"
+}
+```
+Reseponse Body에 JSON 포맷으로 반환한다.
+
+- code : 에러가 발생한 이유를 나타내는 코드
+- message : 에러 메세지
+
+code는 HTTP 상태코드와 별개로 정확한 이유를 나타내는 코드이다. 예를들어 HTTP 상태코드가 400으로 같더라도, code는 "invalid_parameter"나 "missing_parameter"처럼 다른 값을 가질 수 있다. 
+
+**Example**
+``` json
+{
+  "code": "NOT_FOUND_GAME_BOARD",
+  "message": "해당 게임판을 찾을 수 없습니다."
+}
+```
