@@ -37,14 +37,51 @@ public enum ErrorCode {
   // ...
 }
 ```
-위와 같은 방식으로 사용하면 된다. 양식은 `code(HTTP_status_code, message)`의 형태이다. 즉 `INVALID_PARAM(HttpStatus.BAD_REQUEST, "유효하지 않은 파라미터입니다.")`는 다음과 같이 변환된다.
+위와 같은 방식으로 사용하면 된다. 양식은 `code(http_status_code, message)`의 형태이다. 즉 `INVALID_PARAM(HttpStatus.BAD_REQUEST, "유효하지 않은 파라미터입니다.")`는 다음과 같이 변환된다.
 
-``` json
 // 상태코드는 400
+``` json
 {
   "code" : "INVALID_PARAM",
   "message" : "유효하지 않은 파라미터입니다."
 }
 ```
 
+추가하고 싶은 반환 타입이 있다면, 위처럼 적절한 값을 정의해주면 된다.
+
 ### ResponseException
+`ErrorCode`가 공통 예외 반환타입에 대한 정보를 관리한다면, `ResponseException` 클래스는 실제 예외를 만드는 것과 관련이 있다. 개발의 편의를 위해 `ResponseException`를 만들었으며, 이를 상속받는 예외 클래스는 Global Exception Handler에 의해 자동으로 적절한 반환값으로 변환된다. 즉, 해당 클래스를 상속받는 커스텀한 예외 클래스를 만들어서 사용하면 된다.  
+
+``` Java
+public class ResponseException extends RuntimeException {
+  private final ErrorCode errorCode;
+
+  public ResponseException(ErrorCode errorCode) {
+    this.errorCode = errorCode;
+  }
+}
+```
+`ResponseException` 클래스의 정의는 위와 같은데, 생성자로 `ErrorCode`를 받는다.  
+
+``` Java
+public class CustomNotFoundException extends ResponseException {
+  public CustomNotFoundException() {
+    super(ErrorCode.NOT_FOUND);
+  }
+}
+```
+새로운 예외 클래스는 위처럼 정의하면 된다. `ResponseException`을 상속받고, 생성자에서 `super`를 통해 `ResponseException`의 생성자를 호출해주면 된다. 이 때, 원하는 ErrorCode를 넣어주면 해당 에러가 발생했을 때, Global Exception Handler에 의해 넣어준 ErrorCode에 맞는 값이 반환된다.
+
+``` Java
+@GetMapping("/user/{id}")
+public ResponseEntity<User> getUser(Long id) {
+  // ...
+		
+  if (user == null) {
+    throw new CustomNotFoundException();
+  }
+		
+  // ...
+}
+```
+실제 사용은 위처럼 그냥 해당 에러를 Throw해주면 된다.
