@@ -1,3 +1,5 @@
+[Postman으로 작성된 API Documents](https://documenter.getpostman.com/view/13315664/UzXPwGHf)를 보는 방법과 추가적인 방법을 기록한다.
+
 # Postman 화면 구성
 ## 목차
 ![목차](https://user-images.githubusercontent.com/23000498/181747869-efe6675c-355a-42d9-9bb3-55d2520f6889.png)  
@@ -25,5 +27,8 @@
 - `Nullable` 필드가 참일 경우, null일 가능성을 포함한다.
 
 ## 예시
-![예시](https://user-images.githubusercontent.com/23000498/181747856-6e448468-5ff8-47fe-b6aa-11b6113ec53a.png)
+![예시](https://user-images.githubusercontent.com/23000498/181747856-6e448468-5ff8-47fe-b6aa-11b6113ec53a.png)  
+우측 섹션을 통해 해당 API의 예시를 볼 수 있다.  
 
+![image](https://user-images.githubusercontent.com/23000498/181749423-8a5925c6-d433-40d9-9443-0008d40b1f23.png)  
+우측 상단, 위 사진으로는 `게임판 상세정보 얻기`을 클릭하면 다른 예시도 볼 수 있다.  
